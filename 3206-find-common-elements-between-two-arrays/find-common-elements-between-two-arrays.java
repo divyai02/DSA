@@ -1,31 +1,41 @@
 class Solution {
     public int[] findIntersectionValues(int[] nums1, int[] nums2) {
-        int ansone = 0;
-        int anstwo = 0;
-        for(int i =0;i<nums1.length;i++){
-            for(int j =0;j<nums2.length;j++){
-                if(nums1[i]==nums2[j]){
-                    ansone++;
-                    break;
-                }
-            
+        Arrays.sort(nums1);
+        Arrays.sort(nums2);
+        int ans1 = 0;
+        int ans2 = 0;
+        int i =0;
+        int j =0;
+        int countone = 0;
+        int counttwo = 0;
+        while(i<nums1.length && j <nums2.length){
+            if(nums1[i]<nums2[j]){
+                i++;
             }
-        }
-        for(int i =0;i<nums2.length;i++){
-            for(int j =0;j<nums1.length;j++){
-                if(nums2[i]==nums1[j]){
-                    anstwo++;
-                    break;
-                }
-
-            
+            else if(nums1[i]>nums2[j]){
+                j++;
             }
-        }
-        int [] arr = new int[2];
-        arr[0] = ansone;
-        arr[1] = anstwo;
+            else{
+                int value = nums1[i];
+                while(i<nums1.length && nums1[i]==value){
+                    countone++;
+                    i++;
+                }
+                while(j<nums2.length && nums2[j]==value){
+                      counttwo++;
+                    
+                        j++;
 
-        return arr;
+                }
+            }
+            
         
     }
+    ans1 = countone;
+            ans2 = counttwo;
+            int [] arr = new int[2];
+            arr[0] = ans1;
+            arr[1] = ans2;
+            return arr;
+}
 }
